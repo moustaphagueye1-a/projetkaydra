@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Finaliser ma commande - Kaydara{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h1 class="page-header-title"><i class="bi bi-credit-card-fill me-2"></i>Finaliser ma commande</h1></div></div>
+<section class="section-kaydara">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="form-card">
+          <h5 style="font-family:var(--font-display);color:var(--kay-green-dark);" class="mb-4"><i class="bi bi-truck me-2"></i>Informations de livraison</h5>
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label">Adresse de livraison *</label>
+              <textarea name="adresse_livraison" class="form-control" rows="3" placeholder="Votre adresse complète..." required>{{ form.adresse_livraison.value|default:'' }}</textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Téléphone *</label>
+              <input type="tel" name="telephone" class="form-control" placeholder="+221 XX XXX XX XX" value="{{ form.telephone.value|default:'' }}" required>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-bold mb-3">Mode de paiement *</label>
+              <div class="row g-3">
+                <div class="col-6 col-md-3">
+                  <label class="payment-option d-block">
+                    <input type="radio" name="mode_paiement" value="wave" class="d-none" checked>
+                    <div class="pay-icon">📱</div>
+                    <div class="pay-name">Wave</div>
+                  </label>
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="payment-option d-block">
+                    <input type="radio" name="mode_paiement" value="orange_money" class="d-none">
+                    <div class="pay-icon">🟠</div>
+                    <div class="pay-name">Orange Money</div>
+                  </label>
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="payment-option d-block">
+                    <input type="radio" name="mode_paiement" value="especes" class="d-none">
+                    <div class="pay-icon">💵</div>
+                    <div class="pay-name">Espèces</div>
+                  </label>
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="payment-option d-block">
+                    <input type="radio" name="mode_paiement" value="simulation" class="d-none">
+                    <div class="pay-icon">🔬</div>
+                    <div class="pay-name">Simulation</div>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Notes (optionnel)</label>
+              <textarea name="notes" class="form-control" rows="2" placeholder="Instructions spéciales pour la livraison..."></textarea>
+            </div>
+            <button type="submit" class="btn-kay-primary w-100 justify-content-center py-3">
+              <i class="bi bi-check-circle-fill me-2"></i>Confirmer ma commande
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="cart-total-card">
+          <h5 class="text-white mb-4"><i class="bi bi-bag-check-fill me-2"></i>Récapitulatif</h5>
+          {% for item in panier.articles.all %}
+          <div class="d-flex justify-content-between mb-2" style="color:rgba(255,255,255,0.8);font-size:0.9rem;">
+            <span>{{ item.produit.nom }} × {{ item.quantite }}</span>
+            <span>{{ item.sous_total|floatformat:0 }} F</span>
+          </div>
+          {% endfor %}
+          <hr style="border-color:rgba(255,255,255,0.2);">
+          <div class="d-flex justify-content-between">
+            <span class="text-white fw-700 fs-5">TOTAL</span>
+            <div class="text-end"><span class="cart-total-value">{{ panier.total|floatformat:0 }}</span><div class="text-white-50 small">FCFA</div></div>
+          </div>
+          <div class="mt-4 p-3 rounded-3" style="background:rgba(255,255,255,0.08);">
+            <div class="text-white small"><i class="bi bi-shield-check-fill me-2 text-kay-gold"></i>Paiement 100% sécurisé</div>
+            <div class="text-white small mt-2"><i class="bi bi-arrow-return-left me-2 text-kay-gold"></i>Retour possible sous 7 jours</div>
+            <div class="text-white small mt-2"><i class="bi bi-leaf-fill me-2 text-kay-gold"></i>Produits 100% naturels</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('.payment-option input').forEach(input => {
+  input.addEventListener('change', () => {
+    document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected'));
+    input.closest('.payment-option').classList.add('selected');
+  });
+});
+document.querySelector('.payment-option').classList.add('selected');
+</script>
+{% endblock %}

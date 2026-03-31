@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block title %}Traçabilité - {{ lot.nom_produit }}{% endblock %}
+{% block content %}
+<section class="section-kaydara">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <!-- Header carte -->
+        <div class="rounded-4 overflow-hidden mb-4" style="background:linear-gradient(135deg,var(--kay-green-dark),var(--kay-green));color:white;padding:2.5rem;">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+            <div>
+              <div class="badge" style="background:rgba(255,255,255,0.2);margin-bottom:1rem;">
+                <i class="bi bi-shield-check-fill me-1"></i>Produit Certifié Kaydara
+              </div>
+              <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:700;">{{ lot.nom_produit }}</h1>
+              <div class="mt-2 opacity-75">
+                <i class="bi bi-calendar3 me-2"></i>Récolté le {{ lot.date_production|date:"d F Y" }}
+              </div>
+              <div class="mt-2">
+                <span class="badge-methode" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);">
+                  {{ lot.get_methode_production_display }}
+                </span>
+              </div>
+            </div>
+            {% if lot.qr_code %}
+            <div class="qr-display" style="background:white;padding:1rem;border-radius:12px;">
+              <img src="{{ lot.qr_code.url }}" style="width:130px;height:130px;" alt="QR Code">
+              <div class="text-center mt-1" style="font-size:0.65rem;color:#555;">Code lot : {{ lot.code_unique|truncatechars:12 }}</div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Informations de traçabilité -->
+        <div class="form-card mb-4">
+          <h5 style="font-family:var(--font-display);" class="text-kay-dark mb-4">
+            <i class="bi bi-info-circle-fill text-kay-green me-2"></i>Informations de traçabilité
+          </h5>
+          <div class="row g-3">
+            {% if lot.parcelle %}
+            <div class="col-md-6">
+              <div class="tracabilite-info-item">
+                <div class="tracabilite-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                <div><strong class="text-kay-dark">Parcelle de production</strong><p class="mb-0 small text-muted">{{ lot.parcelle.nom }}<br>{{ lot.parcelle.localisation }}{% if lot.parcelle.superficie %}<br>{{ lot.parcelle.superficie }} ha{% endif %}</p></div>
+              </div>
+            </div>
+            {% endif %}
+            {% if lot.producteur %}
+            <div class="col-md-6">
+              <div class="tracabilite-info-item">
+                <div class="tracabilite-info-icon"><i class="bi bi-person-fill"></i></div>
+                <div><strong class="text-kay-dark">Producteur</strong><p class="mb-0 small text-muted">{{ lot.producteur.nom }}<br>Village : {{ lot.producteur.village }}{% if lot.producteur.promotion %}<br>Promotion {{ lot.producteur.promotion }}{% endif %}</p></div>
+              </div>
+            </div>
+            {% endif %}
+            <div class="col-md-6">
+              <div class="tracabilite-info-item">
+                <div class="tracabilite-info-icon"><i class="bi bi-leaf-fill"></i></div>
+                <div><strong class="text-kay-dark">Méthode de production</strong><p class="mb-0"><span class="badge-methode" style="font-size:0.85rem;">{{ lot.get_methode_production_display }}</span></p></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="tracabilite-info-item">
+                <div class="tracabilite-info-icon"><i class="bi bi-calendar3"></i></div>
+                <div><strong class="text-kay-dark">Date de production</strong><p class="mb-0 small text-muted">{{ lot.date_production|date:"d F Y" }}{% if lot.date_expiration %}<br>DLC : {{ lot.date_expiration|date:"d F Y" }}{% endif %}</p></div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="tracabilite-info-item">
+                <div class="tracabilite-info-icon"><i class="bi bi-building-fill"></i></div>
+                <div><strong class="text-kay-dark">Ferme d'origine</strong><p class="mb-0 small text-muted">Ferme École Agro-écologique de Kaydara<br>Keur Samba Dia, Fimela, Fatick — Sénégal<br>Réserve de Biosphère UNESCO — Sine Saloum</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% if lot.description %}
+        <div class="form-card mb-4">
+          <h5 style="font-family:var(--font-display);" class="text-kay-dark">Description du lot</h5>
+          <p style="line-height:1.8;">{{ lot.description }}</p>
+        </div>
+        {% endif %}
+
+        {% if lot.certifications %}
+        <div class="form-card mb-4">
+          <h5 style="font-family:var(--font-display);" class="text-kay-dark"><i class="bi bi-award-fill text-kay-green me-2"></i>Certifications</h5>
+          <p style="line-height:1.8;white-space:pre-line;">{{ lot.certifications }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Actions -->
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="{% url 'boutique:catalogue' %}" class="btn-kay-primary"><i class="bi bi-shop me-2"></i>Acheter des produits</a>
+          <a href="{% url 'tracabilite:liste_lots' %}" class="btn-kay-outline" style="border-color:var(--kay-green);color:var(--kay-green);">
+            <i class="bi bi-arrow-left me-2"></i>Retour
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

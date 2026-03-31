@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Nos Promotions - Ferme Kaydara{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="breadcrumb-kaydara mb-2">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'core:accueil' %}">Accueil</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'formations:liste_formations' %}">Formations</a></li>
+        <li class="breadcrumb-item active">Promotions</li>
+      </ol>
+    </nav>
+    <h1 class="page-header-title">🎓 Nos Promotions</h1>
+    <p class="page-header-sub">Toutes les générations d'apprenants depuis 2006</p>
+  </div>
+</div>
+
+<section class="section-kaydara">
+  <div class="container">
+    {% if promotions %}
+    <div class="row g-4">
+      {% for promo in promotions %}
+      <div class="col-lg-3 col-md-4 col-6">
+        <div class="form-card text-center" style="border-top:4px solid var(--kay-green);">
+          {% if promo.photo %}
+          <img src="{{ promo.photo.url }}" class="rounded-3 w-100 mb-3" style="height:160px;object-fit:cover;">
+          {% else %}
+          <div class="rounded-3 mb-3" style="height:160px;background:var(--kay-green-pale);display:flex;align-items:center;justify-content:center;font-size:3rem;">👩‍🌾</div>
+          {% endif %}
+          <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;color:var(--kay-green-dark);">{{ promo.annee }}</div>
+          {% if promo.nombre_apprenants %}
+          <div class="badge-bio mt-1"><i class="bi bi-people me-1"></i>{{ promo.nombre_apprenants }} apprenants</div>
+          {% endif %}
+          {% if promo.description %}<p class="text-muted small mt-2 mb-0">{{ promo.description }}</p>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <!-- Promotions historiques statiques depuis le site Jardins d'Afrique -->
+    <div class="text-center mb-4">
+      <span class="section-badge"><i class="bi bi-clock-history"></i>Historique</span>
+      <h2 class="section-title">Toutes nos promotions depuis 2006</h2>
+    </div>
+    <div class="row g-3 justify-content-center">
+      {% for year_data in "2023,18|2021,16|2019,20|2018,17|2015,14|2014,12|2013,15|2010,12|2008,10|2007,8|2006,6"|split:"|" %}
+      {% endfor %}
+      <!-- Années statiques -->
+      <div class="col-lg-2 col-md-3 col-4"><div class="form-card text-center" style="border-top:3px solid var(--kay-green);"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--kay-green-dark);">2023</div><div class="text-muted small">18 apprenants</div></div></div>
+      <div class="col-lg-2 col-md-3 col-4"><div class="form-card text-center" style="border-top:3px solid var(--kay-green);"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--kay-green-dark);">2021</div><div class="text-muted small">16 apprenants</div></div></div>
+      <div class="col-lg-2 col-md-3 col-4"><div class="form-card text-center" style="border-top:3px solid var(--kay-green);"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--kay-green-dark);">2019</div><div class="text-muted small">20 apprenants</div></div></div>
+      <div class="col-lg-2 col-md-3 col-4"><div class="form-card text-center" style="border-top:3px solid var(--kay-gold);"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--kay-green-dark);">2018</div><div class="text-muted small">17 apprenants</div></div></div>
+      <div class="col-lg-2 col-md-3 col-4"><div class="form-card text-center" style="border-top:3px solid var(--kay-gold);"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--kay-green-dark);">2015/16</div><div class="text-muted small">14 apprenants</div></div></div>
+      <div class="col-lg-2 col-md-3 col-4"><div class="form-card text-center" style="border-top:3px solid var(--kay-gold);"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--kay-green-dark);">2014</div><div class="text-muted small">12 apprenants</div></div></div>
+      <div class="col-lg-2 col-md-3 col-4"><div class="form-card text-center" style="border-top:3px solid var(--kay-earth);"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--kay-green-dark);">2010/13</div><div class="text-muted small">Années fondatrices</div></div></div>
+      <div class="col-lg-2 col-md-3 col-4"><div class="form-card text-center" style="border-top:3px solid var(--kay-earth);"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--kay-green-dark);">2008</div><div class="text-muted small">10 apprenants</div></div></div>
+      <div class="col-lg-2 col-md-3 col-4"><div class="form-card text-center" style="border-top:3px solid var(--kay-earth);"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--kay-green-dark);">2007</div><div class="text-muted small">8 apprenants</div></div></div>
+      <div class="col-lg-2 col-md-3 col-4"><div class="form-card text-center" style="border-top:3px solid var(--kay-earth-light);background:linear-gradient(135deg,white,var(--kay-green-pale));"><div style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--kay-green-dark);">2006</div><div class="badge-bio mt-1"><i class="bi bi-star-fill me-1"></i>Promotion fondatrice</div></div></div>
+    </div>
+    {% endif %}
+
+    <div class="mt-5 text-center">
+      <a href="{% url 'formations:liste_formations' %}" class="btn-kay-primary">
+        <i class="bi bi-mortarboard-fill me-2"></i>Rejoindre la prochaine promotion
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Nos Activités - Ferme Kaydara{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-header-title">Nos Activités</h1>
+    <p class="page-header-sub">Agriculture · Élevage · Mécanique agricole · Gestion de l'eau</p>
+  </div>
+</div>
+<section class="section-kaydara">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6"><div class="card-kay p-4 text-center"><div class="stat-icon mx-auto mb-3" style="width:80px;height:80px;font-size:2.5rem;background:var(--kay-green-pale);"><i class="bi bi-flower1"></i></div><h5 style="font-family:var(--font-display);color:var(--kay-green-dark);">🌿 Agriculture</h5><p class="text-muted">Maraîchage bio, céréales, arboriculture fruitière et cultures vivrières selon les principes agro-écologiques.</p></div></div>
+      <div class="col-lg-4 col-md-6"><div class="card-kay p-4 text-center"><div class="stat-icon mx-auto mb-3" style="width:80px;height:80px;font-size:2.5rem;background:#fff3cd;"><i class="bi bi-piggy-bank-fill"></i></div><h5 style="font-family:var(--font-display);color:var(--kay-green-dark);">🐄 Élevage</h5><p class="text-muted">Élevage de bovins, ovins et volaille en harmonie avec l'environnement et les ressources naturelles locales.</p></div></div>
+      <div class="col-lg-4 col-md-6"><div class="card-kay p-4 text-center"><div class="stat-icon mx-auto mb-3" style="width:80px;height:80px;font-size:2.5rem;background:#e0f2fe;"><i class="bi bi-tools"></i></div><h5 style="font-family:var(--font-display);color:var(--kay-green-dark);">🔧 Mécanique Agricole</h5><p class="text-muted">Entretien et réparation du matériel agricole. Les apprenants maîtrisent les outils de leur exploitation.</p></div></div>
+      <div class="col-lg-4 col-md-6"><div class="card-kay p-4 text-center"><div class="stat-icon mx-auto mb-3" style="width:80px;height:80px;font-size:2.5rem;background:#f3e8ff;"><i class="bi bi-droplet-fill"></i></div><h5 style="font-family:var(--font-display);color:var(--kay-green-dark);">💧 Gestion de l'Eau</h5><p class="text-muted">Techniques d'irrigation, collecte des eaux de pluie, gestion rationnelle des ressources hydriques.</p></div></div>
+      <div class="col-lg-4 col-md-6"><div class="card-kay p-4 text-center"><div class="stat-icon mx-auto mb-3" style="width:80px;height:80px;font-size:2.5rem;background:var(--kay-green-pale);"><i class="bi bi-tree-fill"></i></div><h5 style="font-family:var(--font-display);color:var(--kay-green-dark);">🌳 Reboisement</h5><p class="text-muted">Plantation de cocotiers, espèces forestières et fruitières locales pour lutter contre la désertification.</p></div></div>
+      <div class="col-lg-4 col-md-6"><div class="card-kay p-4 text-center"><div class="stat-icon mx-auto mb-3" style="width:80px;height:80px;font-size:2.5rem;background:#fce7f3;"><i class="bi bi-sun-fill"></i></div><h5 style="font-family:var(--font-display);color:var(--kay-green-dark);">☀️ Énergies Renouvelables</h5><p class="text-muted">Intégration des énergies solaires et des technologies vertes dans les pratiques agricoles.</p></div></div>
+    </div>
+
+    <hr class="divider-kaydara">
+
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="section-badge"><i class="bi bi-map-fill"></i>Les 4 Espaces</span>
+        <h2 class="section-title">Les espaces de Kaydara</h2>
+        <div class="mt-4">
+          <div class="tracabilite-info-item">
+            <div class="tracabilite-info-icon"><i class="bi bi-1-circle-fill"></i></div>
+            <div><strong>Kaydara 1</strong><p class="mb-0 small text-muted">Accueil sous la cocoteraie — dortoirs, classe, espace élevage et atelier mécanique agricole.</p></div>
+          </div>
+          <div class="tracabilite-info-item">
+            <div class="tracabilite-info-icon"><i class="bi bi-2-circle-fill"></i></div>
+            <div><strong>Kaydara 2</strong><p class="mb-0 small text-muted">Formations pratiques — champs pédagogiques, parcelles attribuées aux apprenants.</p></div>
+          </div>
+          <div class="tracabilite-info-item">
+            <div class="tracabilite-info-icon"><i class="bi bi-3-circle-fill"></i></div>
+            <div><strong>Kaydara 3</strong><p class="mb-0 small text-muted">Expérimentation — deux champs séparés par la route de Ndiédieng.</p></div>
+          </div>
+          <div class="tracabilite-info-item">
+            <div class="tracabilite-info-icon"><i class="bi bi-4-circle-fill"></i></div>
+            <div><strong>Kaydara 4</strong><p class="mb-0 small text-muted">Fermettes gérées par de jeunes entrepreneurs ruraux issus des promotions précédentes.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card-kay p-4">
+          <h5 style="font-family:var(--font-display);color:var(--kay-green-dark);" class="mb-3"><i class="bi bi-geo-alt-fill me-2 text-kay-green"></i>Localisation</h5>
+          <p class="text-muted small mb-3">Keur Samba Dia, Sine Saloum, communauté rurale de Fimela, région de Fatick, <strong>Sénégal</strong>.</p>
+          <p class="text-muted small mb-3">À l'embranchement des routes de Ndiédieng et Dioffior — à 500m du village de Ndiédieng, à 2km de Keur Samba Dia.</p>
+          <div class="badge-bio"><i class="bi bi-award-fill me-1"></i>Zone UNESCO — Réserve de la Biosphère</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Mon Panier - Kaydara{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h1 class="page-header-title"><i class="bi bi-bag-heart-fill me-2"></i>Mon Panier</h1></div></div>
+<section class="section-kaydara">
+  <div class="container">
+    {% if panier.articles.all %}
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="form-card p-0 overflow-hidden">
+          <table class="table cart-table mb-0">
+            <thead>
+              <tr><th>Produit</th><th>Prix unit.</th><th>Quantité</th><th>Sous-total</th><th></th></tr>
+            </thead>
+            <tbody>
+              {% for item in panier.articles.all %}
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    {% if item.produit.image %}<img src="{{ item.produit.image.url }}" style="width:55px;height:55px;object-fit:cover;border-radius:8px;">
+                    {% else %}<div style="width:55px;height:55px;border-radius:8px;background:var(--kay-green-pale);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🌿</div>{% endif %}
+                    <div>
+                      <div class="fw-700">{{ item.produit.nom }}</div>
+                      <div class="small text-muted">{{ item.produit.unite }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="fw-600">{{ item.produit.prix|floatformat:0 }} FCFA</span></td>
+                <td>
+                  <form method="post" action="{% url 'boutique:modifier_quantite' item.pk %}" class="d-flex align-items-center gap-2">
+                    {% csrf_token %}
+                    <input type="number" name="quantite" value="{{ item.quantite }}" min="1" max="{{ item.produit.stock }}" class="form-control form-control-sm" style="width:70px;">
+                    <button type="submit" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-clockwise"></i></button>
+                  </form>
+                </td>
+                <td><strong class="text-kay-green">{{ item.sous_total|floatformat:0 }} FCFA</strong></td>
+                <td>
+                  <form method="post" action="{% url 'boutique:supprimer_article' item.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Retirer cet article ?')">
+                      <i class="bi bi-trash3-fill"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-3">
+          <a href="{% url 'boutique:catalogue' %}" class="btn-kay-outline" style="border-color:var(--kay-green);color:var(--kay-green);">
+            <i class="bi bi-arrow-left me-1"></i>Continuer mes achats
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="cart-total-card">
+          <h5 class="text-white mb-4"><i class="bi bi-receipt-cutoff me-2"></i>Récapitulatif</h5>
+          <div class="d-flex justify-content-between mb-2 text-white-75">
+            <span>Articles ({{ panier.nombre_articles }})</span>
+            <span>{{ panier.total|floatformat:0 }} FCFA</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2 text-white-75">
+            <span>Livraison</span><span class="text-kay-gold">À confirmer</span>
+          </div>
+          <hr style="border-color:rgba(255,255,255,0.2);">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-white fw-700">TOTAL</span>
+            <span class="cart-total-value">{{ panier.total|floatformat:0 }}</span>
+          </div>
+          <div class="text-white-50 small mb-4 text-end">FCFA</div>
+          {% if user.is_authenticated %}
+          <a href="{% url 'boutique:checkout' %}" class="btn-kay-primary w-100 justify-content-center">
+            <i class="bi bi-credit-card-fill me-2"></i>Passer la commande
+          </a>
+          {% else %}
+          <a href="{% url 'users:connexion' %}?next={% url 'boutique:checkout' %}" class="btn-kay-primary w-100 justify-content-center">
+            <i class="bi bi-lock-fill me-2"></i>Se connecter pour commander
+          </a>
+          {% endif %}
+          <div class="mt-3 text-center">
+            <div class="d-flex justify-content-center gap-2 flex-wrap">
+              <div style="background:rgba(255,255,255,0.1);border-radius:8px;padding:0.3rem 0.6rem;font-size:0.75rem;color:rgba(255,255,255,0.7);">📱 Wave</div>
+              <div style="background:rgba(255,255,255,0.1);border-radius:8px;padding:0.3rem 0.6rem;font-size:0.75rem;color:rgba(255,255,255,0.7);">🟠 Orange Money</div>
+              <div style="background:rgba(255,255,255,0.1);border-radius:8px;padding:0.3rem 0.6rem;font-size:0.75rem;color:rgba(255,255,255,0.7);">💵 Espèces</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <dotlottie-player src="https://lottie.host/2c4d5c4b-dc91-4d28-a9b0-5b0c9d64d13b/E27DWE5fSK.lottie" background="transparent" speed="1" style="width:200px;height:200px;margin:auto;" loop autoplay></dotlottie-player>
+      <h4 class="mt-3" style="font-family:var(--font-display);color:var(--kay-green-dark);">Votre panier est vide</h4>
+      <p class="text-muted">Découvrez nos produits bio de la ferme !</p>
+      <a href="{% url 'boutique:catalogue' %}" class="btn-kay-primary mt-2"><i class="bi bi-shop me-2"></i>Voir la boutique</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

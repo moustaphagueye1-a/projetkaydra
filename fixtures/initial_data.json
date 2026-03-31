@@ -1,0 +1,347 @@
+[
+  {
+    "model": "core.statistiqueferme",
+    "pk": 1,
+    "fields": {"libelle": "Formations dispensées", "valeur": "15+", "icone": "bi-mortarboard-fill", "couleur": "success", "ordre": 1}
+  },
+  {
+    "model": "core.statistiqueferme",
+    "pk": 2,
+    "fields": {"libelle": "Apprenants actifs", "valeur": "20/an", "icone": "bi-people-fill", "couleur": "success", "ordre": 2}
+  },
+  {
+    "model": "core.statistiqueferme",
+    "pk": 3,
+    "fields": {"libelle": "Hectares cultivés", "valeur": "4+", "icone": "bi-tree-fill", "couleur": "success", "ordre": 3}
+  },
+  {
+    "model": "core.membreequipe",
+    "pk": 1,
+    "fields": {"nom": "Gora NDIAYE", "poste": "Directeur", "bio": "Fondateur et directeur de la Ferme École Kaydara depuis 2006. Président de Jardins d'Afrique.", "email": "gora@kaydara.sn", "ordre": 1}
+  },
+  {
+    "model": "core.membreequipe",
+    "pk": 2,
+    "fields": {"nom": "Cheikh Anta Diop NDIAYE", "poste": "Directeur adjoint", "bio": "", "email": "", "ordre": 2}
+  },
+  {
+    "model": "core.membreequipe",
+    "pk": 3,
+    "fields": {"nom": "Ibrahima NDIAYE", "poste": "Responsable administratif et financier", "bio": "", "email": "", "ordre": 3}
+  },
+  {
+    "model": "core.membreequipe",
+    "pk": 4,
+    "fields": {"nom": "Josette LOUKIANOFF", "poste": "Secrétaire", "bio": "", "email": "", "ordre": 4}
+  },
+  {
+    "model": "core.membreequipe",
+    "pk": 5,
+    "fields": {"nom": "Makhfouz GUEYE", "poste": "Formateur en maraîchage", "bio": "", "email": "", "ordre": 5}
+  },
+  {
+    "model": "core.membreequipe",
+    "pk": 6,
+    "fields": {"nom": "Mohamed Demba CAMARA", "poste": "Formateur en élevage", "bio": "", "email": "", "ordre": 6}
+  },
+  {
+    "model": "core.membreequipe",
+    "pk": 7,
+    "fields": {"nom": "Pape Madior NIANG", "poste": "Formateur en environnement", "bio": "", "email": "", "ordre": 7}
+  },
+  {
+    "model": "core.membreequipe",
+    "pk": 8,
+    "fields": {"nom": "Mamadou DIAGNE", "poste": "Formateur en maraîchage", "bio": "", "email": "", "ordre": 8}
+  },
+  {
+    "model": "core.membreequipe",
+    "pk": 9,
+    "fields": {"nom": "Arona BARRY", "poste": "Formateur en entrepreneuriat rural", "bio": "", "email": "", "ordre": 9}
+  },
+  {
+    "model": "core.membreequipe",
+    "pk": 10,
+    "fields": {"nom": "Lamine DIOME", "poste": "Guide touristique", "bio": "", "email": "", "ordre": 10}
+  },
+  {
+    "model": "core.actualite",
+    "pk": 1,
+    "fields": {"titre": "Clôture de la formation Agrijeunes 2025", "contenu": "Le 12 décembre 2025, la cérémonie de clôture de formation des stagiaires d'Agrijeunes Tekki Ndawni s'est déroulée à Kaydara. Une belle journée marquant la fin d'un programme intensif pour une nouvelle promotion de jeunes agriculteurs.", "publie": true}
+  },
+  {
+    "model": "core.actualite",
+    "pk": 2,
+    "fields": {"titre": "Réunion du projet GALILEO à Accra, Ghana", "contenu": "Gora N'Diaye, président de Jardins d'Afrique et membre du projet GALILEO, s'est rendu au Ghana pour participer à la 3e réunion du projet. Un échange riche entre partenaires africains autour de l'agriculture durable.", "publie": true}
+  },
+  {
+    "model": "core.actualite",
+    "pk": 3,
+    "fields": {"titre": "Projet « 300 Jeunes, 300 hectares » avec la Mairie de Fimela", "contenu": "Un projet ambitieux conçu pour renforcer l'économie locale tout en répondant aux besoins alimentaires de la communauté. Jardins d'Afrique accompagne la Mairie de Fimela dans cette initiative historique.", "publie": true}
+  },
+  {
+    "model": "core.temoignage",
+    "pk": 1,
+    "fields": {"nom": "Ibrahima Diallo", "texte": "La formation à Kaydara a changé ma vie. J'ai appris à cultiver intelligemment et maintenant je nourris ma famille et vends mes surplus au marché local. Je ne quitterai plus mon village.", "village": "Ndiédieng", "annee": 2021, "publie": true}
+  },
+  {
+    "model": "core.temoignage",
+    "pk": 2,
+    "fields": {"nom": "Mariama Sène", "texte": "Grâce à Kaydara, j'ai non seulement appris l'agro-écologie mais aussi à gérer mon exploitation comme une vraie entreprise. L'attestation m'a ouvert des portes auprès des institutions financières.", "village": "Fimela", "annee": 2023, "publie": true}
+  },
+  {
+    "model": "core.temoignage",
+    "pk": 3,
+    "fields": {"nom": "Moussa Badji", "texte": "Au début je voulais partir en ville. Après la formation, j'ai compris que la vraie richesse était dans ma terre. Aujourd'hui j'ai 2 hectares en production et j'emploie 3 personnes.", "village": "Keur Samba Dia", "annee": 2019, "publie": true}
+  },
+  {
+    "model": "boutique.categorie",
+    "pk": 1,
+    "fields": {"nom": "Légumes & Maraîchage", "description": "Légumes frais cultivés en agro-écologie", "icone": "bi-flower1"}
+  },
+  {
+    "model": "boutique.categorie",
+    "pk": 2,
+    "fields": {"nom": "Céréales & Grains", "description": "Céréales et légumineuses de la ferme", "icone": "bi-egg-fried"}
+  },
+  {
+    "model": "boutique.categorie",
+    "pk": 3,
+    "fields": {"nom": "Fruits & Arboriculture", "description": "Fruits tropicaux et locaux", "icone": "bi-tree"}
+  },
+  {
+    "model": "boutique.categorie",
+    "pk": 4,
+    "fields": {"nom": "Produits Transformés", "description": "Huiles, jus, confitures artisanales", "icone": "bi-jar"}
+  },
+  {
+    "model": "boutique.produit",
+    "pk": 1,
+    "fields": {"nom": "Manioc Bio de Kaydara", "categorie": 1, "description": "Manioc frais cultivé sans pesticides sur nos parcelles de Kaydara 2. Idéal pour le thiéboudiène ou l'attaya.", "prix": 500, "stock": 150, "disponible": true, "unite": "kg", "origine": "Parcelle Kaydara 2, Fimela", "bio": true}
+  },
+  {
+    "model": "boutique.produit",
+    "pk": 2,
+    "fields": {"nom": "Mil local Sénégalais", "categorie": 2, "description": "Mil traditionnel cultivé en rotation avec des légumineuses pour enrichir le sol. Goût authentique et haute valeur nutritive.", "prix": 750, "stock": 200, "disponible": true, "unite": "kg", "origine": "Parcelle Kaydara 3, Ndiédieng", "bio": true}
+  },
+  {
+    "model": "boutique.produit",
+    "pk": 3,
+    "fields": {"nom": "Oignons de Fimela", "categorie": 1, "description": "Oignons violets de Fimela, reconnus pour leur saveur douce. Cultivés à l'eau de surface sans engrais chimiques.", "prix": 600, "stock": 80, "disponible": true, "unite": "kg", "origine": "Parcelle Kaydara 1, Fimela", "bio": true}
+  },
+  {
+    "model": "boutique.produit",
+    "pk": 4,
+    "fields": {"nom": "Patates douces", "categorie": 1, "description": "Patates douces oranges riches en bêta-carotène. Excellentes cuites à la vapeur ou en soupe traditionnelle.", "prix": 400, "stock": 120, "disponible": true, "unite": "kg", "origine": "Kaydara 2, Fimela", "bio": true}
+  },
+  {
+    "model": "boutique.produit",
+    "pk": 5,
+    "fields": {"nom": "Arachides décortiquées", "categorie": 2, "description": "Arachides de qualité supérieure, séchées naturellement au soleil. Pour la fabrication de pâte d'arachide ou la consommation directe.", "prix": 1200, "stock": 60, "disponible": true, "unite": "kg", "origine": "Kaydara 3, Ndiédieng", "bio": false}
+  },
+  {
+    "model": "boutique.produit",
+    "pk": 6,
+    "fields": {"nom": "Noix de coco fraîche", "categorie": 3, "description": "Noix de coco fraîche de la cocoteraie de Kaydara 1, plantée en 2005. Eau rafraîchissante et chair savoureuse.", "prix": 300, "stock": 200, "disponible": true, "unite": "pièce", "origine": "Cocoteraie Kaydara 1, Fimela", "bio": true}
+  },
+  {
+    "model": "boutique.produit",
+    "pk": 7,
+    "fields": {"nom": "Huile de palmiste artisanale", "categorie": 4, "description": "Huile de palmiste pressée à froid selon les méthodes traditionnelles sérères. Idéale pour la cuisine ou les soins corporels.", "prix": 3500, "stock": 25, "disponible": true, "unite": "litre", "origine": "Atelier Kaydara 1, Fimela", "bio": true}
+  },
+  {
+    "model": "boutique.produit",
+    "pk": 8,
+    "fields": {"nom": "Bissap séché (hibiscus)", "categorie": 4, "description": "Fleurs d'hibiscus séchées pour préparer le jus de bissap traditionnel sénégalais. Riche en vitamine C et antioxydants.", "prix": 2000, "stock": 40, "disponible": true, "unite": "500g", "origine": "Jardin Kaydara 2, Fimela", "bio": true}
+  },
+  {
+    "model": "formations.formation",
+    "pk": 1,
+    "fields": {
+      "nom": "Formation complète en agro-écologie",
+      "type_formation": "longue",
+      "description": "Formation complète de 9 mois aux pratiques agro-écologiques. Les apprenants travaillent en situation réelle sur une parcelle qui leur est attribuée, apprenant la culture maraîchère, l'élevage, la mécanique agricole et la gestion de l'eau.",
+      "objectifs": "Former des jeunes agriculteurs capables de pratiquer une agriculture économe, autonome, performante et respectueuse de l'environnement. Chaque apprenant repart avec les compétences pour gérer une exploitation agricole durable.",
+      "programme": "Mois 1-2 : Introduction à l'agro-écologie, découverte de la ferme et installation sur les parcelles\nMois 3-4 : Techniques de maraîchage et gestion de l'eau\nMois 5-6 : Élevage (bovins, ovins, volaille) et mécanique agricole\nMois 7-8 : Entrepreneuriat rural, commercialisation et gestion\nMois 9 : Projets individuels, évaluations et cérémonie de remise des attestations",
+      "duree": "9 mois (internat, repas inclus)",
+      "places_disponibles": 20,
+      "cout": 0,
+      "active": true
+    }
+  },
+  {
+    "model": "formations.formation",
+    "pk": 2,
+    "fields": {
+      "nom": "Stage : Maraîchage Bio et Gestion de l'Eau",
+      "type_formation": "courte",
+      "description": "Stage intensif de 10 jours focalisé sur les techniques de maraîchage biologique et la gestion rationnelle de l'eau en zone semi-aride.",
+      "objectifs": "Maîtriser les techniques de culture maraîchère bio adaptées au contexte du Sine Saloum. Apprendre à gérer l'irrigation pour économiser l'eau tout en maximisant les rendements.",
+      "programme": "Jours 1-3 : Préparation du sol et compostage\nJours 4-6 : Techniques de semis et transplantation\nJours 7-9 : Irrigation, protection naturelle des cultures\nJour 10 : Commercialisation et bilan",
+      "duree": "10 jours",
+      "places_disponibles": 15,
+      "cout": 0,
+      "active": true
+    }
+  },
+  {
+    "model": "formations.formation",
+    "pk": 3,
+    "fields": {
+      "nom": "Stage : Entrepreneuriat Agricole Rural",
+      "type_formation": "courte",
+      "description": "Stage de 8 jours pour apprendre à créer et gérer une petite entreprise agricole dans le contexte rural sénégalais.",
+      "objectifs": "Acquérir les bases de la gestion d'une exploitation agricole comme entreprise : comptabilité simple, commercialisation, accès au crédit.",
+      "programme": "Jours 1-2 : Comptabilité agricole simplifiée\nJours 3-4 : Marketing et circuits de commercialisation\nJours 5-6 : Accès au financement rural\nJours 7-8 : Élaboration d'un plan d'affaires",
+      "duree": "8 jours",
+      "places_disponibles": 12,
+      "cout": 0,
+      "active": true
+    }
+  },
+  {
+    "model": "formations.formation",
+    "pk": 4,
+    "fields": {
+      "nom": "Stage : Élevage et Agroforesterie",
+      "type_formation": "courte",
+      "description": "Stage de 9 jours pour intégrer l'élevage et les arbres dans un système agricole diversifié et résilient.",
+      "objectifs": "Comprendre les synergies entre cultures, élevage et arbres pour une ferme plus productive et résiliente.",
+      "programme": "Jours 1-3 : Élevage de bovins et ovins\nJours 4-6 : Volaille et apiculture\nJours 7-9 : Plantation d'arbres et gestion agroforestière",
+      "duree": "9 jours",
+      "places_disponibles": 15,
+      "cout": 0,
+      "active": true
+    }
+  },
+  {
+    "model": "formations.promotion",
+    "pk": 1,
+    "fields": {"annee": 2023, "nombre_apprenants": 18, "description": "Dernière promotion de la ferme avec un focus sur le maraîchage bio et les énergies renouvelables."}
+  },
+  {
+    "model": "formations.promotion",
+    "pk": 2,
+    "fields": {"annee": 2021, "nombre_apprenants": 16, "description": "Promotion marquée par la pandémie mais courageuse dans son engagement pour l'agro-écologie."}
+  },
+  {
+    "model": "formations.promotion",
+    "pk": 3,
+    "fields": {"annee": 2019, "nombre_apprenants": 20, "description": ""}
+  },
+  {
+    "model": "formations.promotion",
+    "pk": 4,
+    "fields": {"annee": 2018, "nombre_apprenants": 17, "description": ""}
+  },
+  {
+    "model": "tourisme.visitetouristique",
+    "pk": 1,
+    "fields": {
+      "nom": "Visite guidée de la ferme",
+      "description": "Découvrez l'ensemble des 4 espaces Kaydara : la cocoteraie, les parcelles maraîchères, les espaces d'élevage et l'atelier de mécanique. Un guide vous explique les principes de l'agro-écologie.",
+      "duree": "2-3 heures",
+      "prix": 5000,
+      "prix_groupe": 3500,
+      "capacite_max": 20,
+      "inclus": "Guide francophone/wolof\nVisite des 4 espaces Kaydara\nDégustation de produits de la ferme\nDocumentation sur l'agro-écologie",
+      "programme": "Accueil sous la cocoteraie de Kaydara 1\nVisite des dortoirs et classe des apprenants\nKaydara 2 : démonstration de cultures maraîchères\nKaydara 3 : parcelles expérimentales\nKaydara 4 : fermettes des jeunes entrepreneurs\nDégustation et questions-réponses",
+      "active": true
+    }
+  },
+  {
+    "model": "tourisme.visitetouristique",
+    "pk": 2,
+    "fields": {
+      "nom": "Immersion culturelle Sérère",
+      "description": "Plongez dans la culture et les traditions Sérères encore très présentes dans la zone du Sine Saloum. Rencontrez les habitants du village de Keur Samba Dia.",
+      "duree": "Demi-journée",
+      "prix": 8000,
+      "prix_groupe": 6000,
+      "capacite_max": 12,
+      "inclus": "Guide culturel bilingue\nVisite du village de Keur Samba Dia\nRencontre avec des artisans locaux\nRepas traditionnel sérère",
+      "programme": "",
+      "active": true
+    }
+  },
+  {
+    "model": "tourisme.visitetouristique",
+    "pk": 3,
+    "fields": {
+      "nom": "Découverte Réserve UNESCO Sine Saloum",
+      "description": "Excursion vers la Rôneraie de Samba Dia, réserve de biosphère classée UNESCO. Observation de la faune, des rôniers et de l'écosystème unique du Sine Saloum.",
+      "duree": "Journée complète",
+      "prix": 15000,
+      "prix_groupe": 12000,
+      "capacite_max": 15,
+      "inclus": "Transport local inclus\nGuide naturaliste\nPique-nique sur place\nDocumentation naturaliste",
+      "programme": "",
+      "active": true
+    }
+  },
+  {
+    "model": "tourisme.visitetouristique",
+    "pk": 4,
+    "fields": {
+      "nom": "Séjour agroécologique (2 jours)",
+      "description": "Séjour immersif de 2 jours à la ferme : participez aux activités agricoles, apprenez à cultiver, cuisinez avec les produits de la ferme et dormez en pleine nature.",
+      "duree": "2 jours / 1 nuit",
+      "prix": 35000,
+      "prix_groupe": null,
+      "capacite_max": 8,
+      "inclus": "Hébergement en chambre simple\nRepas traditionnels inclus\nActivités agricoles participatives\nVisite de la réserve UNESCO",
+      "programme": "",
+      "active": true
+    }
+  },
+  {
+    "model": "tourisme.visitetouristique",
+    "pk": 1,
+    "fields": {"titre": "Comment arriver", "contenu": "Depuis Dakar : Route nationale N1 direction Kaolack, puis Fatick, puis Fimela (environ 4h). Taxi-brousse disponible depuis Kaolack ou Fatick. La ferme se trouve à l'embranchement Ndiédieng/Dioffior.", "icone": "bi-bus-front-fill", "ordre": 1}
+  },
+  {
+    "model": "tourisme.visitetouristique",
+    "pk": 2,
+    "fields": {"titre": "Meilleure saison", "contenu": "La saison sèche (novembre à avril) est idéale pour visiter. La ferme est active toute l'année mais la saison des pluies (juillet-octobre) peut rendre les pistes difficiles d'accès.", "icone": "bi-sun-fill", "ordre": 2}
+  },
+  {
+    "model": "tourisme.visitetouristique",
+    "pk": 3,
+    "fields": {"titre": "Hébergement sur place", "contenu": "La ferme dispose de dortoirs pour les apprenants. Pour les visiteurs, des campements touristiques sont disponibles à Joal-Fadiouth et Fimela, à moins de 20 km.", "icone": "bi-house-fill", "ordre": 3}
+  },
+  {
+    "model": "tourisme.visitetouristique",
+    "pk": 4,
+    "fields": {"titre": "Réservation obligatoire", "contenu": "Toutes les visites doivent être réservées à l'avance pour permettre à notre équipe de vous préparer le meilleur accueil possible. Minimum 48h à l'avance.", "icone": "bi-calendar-check-fill", "ordre": 4}
+  },
+  {
+    "model": "tracabilite.parcelle",
+    "pk": 1,
+    "fields": {"nom": "Kaydara 1 — Cocoteraie", "localisation": "Fimela, Sine Saloum, Sénégal", "superficie": "1.20", "description": "Zone d'accueil avec la cocoteraie créée en 2005. Cultures sous les cocotiers."}
+  },
+  {
+    "model": "tracabilite.parcelle",
+    "pk": 2,
+    "fields": {"nom": "Kaydara 2 — Parcelles pédagogiques", "localisation": "Fimela, Sine Saloum, Sénégal", "superficie": "1.80", "description": "Parcelles de formation pratique attribuées aux apprenants."}
+  },
+  {
+    "model": "tracabilite.parcelle",
+    "pk": 3,
+    "fields": {"nom": "Kaydara 3 — Parcelle d'expérimentation", "localisation": "Route de Ndiédieng, Fimela", "superficie": "2.00", "description": "Sites d'expérimentation et d'installation des fermettes gérées par les jeunes entrepreneurs."}
+  },
+  {
+    "model": "tracabilite.producteur",
+    "pk": 1,
+    "fields": {"nom": "Ousmane Diop", "village": "Ndiédieng", "promotion": 2021, "bio": "Jeune agriculteur formé à Kaydara en 2021. Gère aujourd'hui sa propre exploitation de 1.5ha à Ndiédieng."}
+  },
+  {
+    "model": "tracabilite.producteur",
+    "pk": 2,
+    "fields": {"nom": "Fatou Mbaye", "village": "Fimela", "promotion": 2023, "bio": "Apprenante de la promotion 2023. Spécialisée dans le maraîchage bio et la culture du bissap."}
+  },
+  {
+    "model": "tracabilite.producteur",
+    "pk": 3,
+    "fields": {"nom": "Aliou Sall", "village": "Keur Samba Dia", "promotion": 2019, "bio": "Formé à Kaydara en 2019. Emploie aujourd'hui 3 personnes et vend ses produits au marché de Fatick."}
+  }
+]

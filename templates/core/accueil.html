@@ -1,0 +1,378 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ferme École Kaydara — Agro-écologie au Sénégal{% endblock %}
+
+{% block content %}
+
+<!-- ══════════════════════════════════
+     HERO SECTION
+══════════════════════════════════ -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <div class="hero-badge animate-fade-up">
+            <i class="bi bi-award-fill"></i>
+            Réserve Biosphère UNESCO · Sine Saloum
+          </div>
+          <h1 class="hero-title animate-fade-up-delay-1">
+            « Retrouvons notre terre,<br>
+            <span class="highlight">elle nous nourrira… »</span>
+          </h1>
+          <p class="hero-subtitle animate-fade-up-delay-2">
+            Depuis 2006, la Ferme École de Kaydara forme les jeunes paysans sénégalais
+            aux pratiques agro-écologiques pour vivre dignement de leur terre
+            dans le delta du Sine Saloum.
+          </p>
+          <div class="hero-buttons animate-fade-up-delay-3">
+            <a href="{% url 'formations:liste_formations' %}" class="btn-kay-primary">
+              <i class="bi bi-mortarboard-fill"></i>
+              Nos Formations
+            </a>
+            <a href="{% url 'core:a_propos' %}" class="btn-kay-outline">
+              <i class="bi bi-play-circle"></i>
+              Découvrir Kaydara
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center mt-5 mt-lg-0">
+        <div class="lottie-hero animate-float mx-auto">
+          <dotlottie-player
+            src="https://lottie.host/b1c78a1d-9d82-46ae-9c10-3a4a73e15b9f/YMlP8tKBxN.lottie"
+            background="transparent"
+            speed="0.7"
+            style="width:100%;height:360px;"
+            loop autoplay>
+          </dotlottie-player>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     STATS
+══════════════════════════════════ -->
+<section class="section-kaydara section-alt">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge"><i class="bi bi-bar-chart-fill"></i>Notre Impact</span>
+      <h2 class="section-title">Kaydara en chiffres</h2>
+    </div>
+    <div class="row g-4">
+      <!-- Hardcoded stats based on real data -->
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card animate-fade-in">
+          <div class="stat-icon"><i class="bi bi-calendar3"></i></div>
+          <div class="stat-value">2006</div>
+          <div class="stat-label">Année de création</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card animate-fade-in">
+          <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+          <div class="stat-value">200+</div>
+          <div class="stat-label">Jeunes formés</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card animate-fade-in">
+          <div class="stat-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div class="stat-value">16</div>
+          <div class="stat-label">Villages couverts</div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card animate-fade-in">
+          <div class="stat-icon"><i class="bi bi-tree-fill"></i></div>
+          <div class="stat-value">4</div>
+          <div class="stat-label">Espaces Kaydara</div>
+        </div>
+      </div>
+      {% for stat in statistiques %}
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card animate-fade-in">
+          <div class="stat-icon"><i class="bi {{ stat.icone }}"></i></div>
+          <div class="stat-value">{{ stat.valeur }}</div>
+          <div class="stat-label">{{ stat.libelle }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PRODUITS VEDETTE
+══════════════════════════════════ -->
+{% if produits_vedette %}
+<section class="section-kaydara">
+  <div class="container">
+    <div class="row align-items-end mb-5">
+      <div class="col-lg-6">
+        <span class="section-badge"><i class="bi bi-bag-heart-fill"></i>Notre Boutique</span>
+        <h2 class="section-title">Produits de la ferme</h2>
+        <p class="section-sub">Fruits, légumes et céréales cultivés selon les principes agro-écologiques.</p>
+      </div>
+      <div class="col-lg-6 text-lg-end">
+        <a href="{% url 'boutique:catalogue' %}" class="btn-kay-green">
+          <i class="bi bi-grid-3x3-gap-fill"></i> Voir tout le catalogue
+        </a>
+      </div>
+    </div>
+    <div class="row g-4">
+      {% for produit in produits_vedette %}
+      <div class="col-lg-3 col-md-6">
+        <div class="card-kay">
+          <div class="card-img-wrapper">
+            {% if produit.image %}
+            <img src="{{ produit.image.url }}" class="card-img-top" alt="{{ produit.nom }}">
+            {% else %}
+            <div class="card-img-no-image">🌿</div>
+            {% endif %}
+            {% if produit.bio %}
+            <span class="badge-bio position-absolute top-0 end-0 m-2">
+              <i class="bi bi-leaf-fill"></i> Bio
+            </span>
+            {% endif %}
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">{{ produit.nom }}</h5>
+            <p class="card-text text-muted small">{{ produit.description|truncatechars:80 }}</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div>
+                <span class="product-price">{{ produit.prix|floatformat:0 }}</span>
+                <span class="product-unit"> FCFA / {{ produit.unite }}</span>
+              </div>
+              <a href="{% url 'boutique:detail_produit' produit.pk %}" class="btn btn-sm btn-kay-green">
+                <i class="bi bi-eye"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ══════════════════════════════════
+     FORMATIONS
+══════════════════════════════════ -->
+{% if formations %}
+<section class="section-kaydara section-alt">
+  <div class="container">
+    <div class="row align-items-end mb-5">
+      <div class="col-lg-6">
+        <span class="section-badge"><i class="bi bi-mortarboard-fill"></i>Formations</span>
+        <h2 class="section-title">Apprendre l'agro-écologie</h2>
+        <p class="section-sub">
+          Formation complète de 9 mois ou stages courts de 8 à 10 jours sur des thèmes spécifiques.
+        </p>
+      </div>
+      <div class="col-lg-6 text-lg-end">
+        <a href="{% url 'formations:liste_formations' %}" class="btn-kay-green">
+          <i class="bi bi-arrow-right-circle-fill"></i> Toutes les formations
+        </a>
+      </div>
+    </div>
+    <div class="row g-4">
+      {% for formation in formations %}
+      <div class="col-lg-4 col-md-6">
+        <div class="formation-card">
+          <div class="formation-card-header">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="formation-type-badge">{{ formation.get_type_formation_display }}</span>
+              <span class="text-white-50 small"><i class="bi bi-clock me-1"></i>{{ formation.duree }}</span>
+            </div>
+            <h5 class="mb-0 text-white" style="font-family:var(--font-display);">{{ formation.nom }}</h5>
+          </div>
+          <div class="formation-card-body">
+            <p class="text-muted small mb-3">{{ formation.description|truncatechars:100 }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                {% if formation.cout == 0 %}
+                <span class="badge-bio"><i class="bi bi-gift-fill"></i> Gratuit</span>
+                {% else %}
+                <span class="product-price" style="font-size:1.1rem;">{{ formation.cout|floatformat:0 }} FCFA</span>
+                {% endif %}
+              </div>
+              <a href="{% url 'formations:detail_formation' formation.pk %}" class="btn-kay-green" style="padding:0.4rem 1rem;font-size:0.85rem;">
+                Voir plus
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ══════════════════════════════════
+     SERVICES SECTION
+══════════════════════════════════ -->
+<section class="section-kaydara">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge"><i class="bi bi-grid-fill"></i>Nos Services</span>
+      <h2 class="section-title">Tout ce que Kaydara vous offre</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="text-center p-4">
+          <div class="stat-icon mx-auto mb-3" style="width:80px;height:80px;font-size:2rem;background:linear-gradient(135deg,var(--kay-green-pale),var(--kay-green-light));">
+            <i class="bi bi-shop-window"></i>
+          </div>
+          <h5 style="font-family:var(--font-display);color:var(--kay-green-dark);">Boutique Bio</h5>
+          <p class="text-muted small">Produits frais issus de nos cultures agro-écologiques, traçables et certifiés.</p>
+          <a href="{% url 'boutique:catalogue' %}" class="btn-kay-green" style="padding:0.4rem 1.2rem;font-size:0.85rem;">
+            Acheter
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="text-center p-4">
+          <div class="stat-icon mx-auto mb-3" style="width:80px;height:80px;font-size:2rem;background:linear-gradient(135deg,#fff3cd,#ffd58a);">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+          <h5 style="font-family:var(--font-display);color:var(--kay-green-dark);">Formations</h5>
+          <p class="text-muted small">9 mois de formation ou stages courts pour maîtriser l'agriculture durable.</p>
+          <a href="{% url 'formations:liste_formations' %}" class="btn-kay-green" style="padding:0.4rem 1.2rem;font-size:0.85rem;">
+            S'inscrire
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="text-center p-4">
+          <div class="stat-icon mx-auto mb-3" style="width:80px;height:80px;font-size:2rem;background:linear-gradient(135deg,#e0f2fe,#7dd3fc);">
+            <i class="bi bi-camera-fill"></i>
+          </div>
+          <h5 style="font-family:var(--font-display);color:var(--kay-green-dark);">Agro-Tourisme</h5>
+          <p class="text-muted small">Visitez la ferme, découvrez les pratiques agroécologiques et la culture Sérère.</p>
+          <a href="{% url 'tourisme:liste_visites' %}" class="btn-kay-green" style="padding:0.4rem 1.2rem;font-size:0.85rem;">
+            Réserver
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="text-center p-4">
+          <div class="stat-icon mx-auto mb-3" style="width:80px;height:80px;font-size:2rem;background:linear-gradient(135deg,#f3e8ff,#c084fc);">
+            <i class="bi bi-qr-code-scan"></i>
+          </div>
+          <h5 style="font-family:var(--font-display);color:var(--kay-green-dark);">Traçabilité</h5>
+          <p class="text-muted small">Scannez le QR code pour connaître l'origine, le producteur et la méthode de culture.</p>
+          <a href="{% url 'tracabilite:liste_lots' %}" class="btn-kay-green" style="padding:0.4rem 1.2rem;font-size:0.85rem;">
+            Scanner
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     TÉMOIGNAGES
+══════════════════════════════════ -->
+{% if temoignages %}
+<section class="section-kaydara section-alt">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge"><i class="bi bi-chat-quote-fill"></i>Témoignages</span>
+      <h2 class="section-title">Ce que disent nos apprenants</h2>
+    </div>
+    <div class="row g-4">
+      {% for t in temoignages %}
+      <div class="col-lg-6">
+        <div class="temoignage-card">
+          <p class="temoignage-text mb-3">{{ t.texte }}</p>
+          <div class="d-flex align-items-center gap-3">
+            {% if t.photo %}
+            <img src="{{ t.photo.url }}" style="width:45px;height:45px;border-radius:50%;object-fit:cover;">
+            {% else %}
+            <div style="width:45px;height:45px;border-radius:50%;background:var(--kay-green-pale);display:flex;align-items:center;justify-content:center;color:var(--kay-green);font-weight:700;">
+              {{ t.nom|first|upper }}
+            </div>
+            {% endif %}
+            <div>
+              <div class="temoignage-auteur">{{ t.nom }}</div>
+              <div class="temoignage-village">{{ t.village }} {% if t.annee %}· Promotion {{ t.annee }}{% endif %}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ══════════════════════════════════
+     ACTUALITÉS
+══════════════════════════════════ -->
+{% if actualites %}
+<section class="section-kaydara">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge"><i class="bi bi-newspaper"></i>Actualités</span>
+      <h2 class="section-title">Les cancans de la ferme</h2>
+      <p class="section-sub mx-auto">Dernières nouvelles de Kaydara</p>
+    </div>
+    <div class="row g-4">
+      {% for actu in actualites %}
+      <div class="col-lg-4 col-md-6">
+        <div class="card-kay">
+          {% if actu.image %}
+          <img src="{{ actu.image.url }}" class="card-img-top" alt="{{ actu.titre }}">
+          {% else %}
+          <div class="card-img-no-image" style="height:160px;">📰</div>
+          {% endif %}
+          <div class="card-body">
+            <div class="small text-muted mb-2">
+              <i class="bi bi-calendar3 me-1"></i>
+              {{ actu.date_publication|date:"d F Y" }}
+            </div>
+            <h5 class="card-title">{{ actu.titre }}</h5>
+            <p class="text-muted small">{{ actu.contenu|truncatechars:100 }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ══════════════════════════════════
+     CTA FINAL
+══════════════════════════════════ -->
+<section class="section-kaydara" style="background:linear-gradient(135deg,var(--kay-green-dark),var(--kay-green));color:white;">
+  <div class="container text-center">
+    <div class="py-3">
+      <h2 style="font-family:var(--font-display);font-size:2.2rem;margin-bottom:1rem;">
+        Rejoignez l'aventure Kaydara 🌿
+      </h2>
+      <p class="mb-4" style="font-size:1.1rem;opacity:0.88;max-width:550px;margin:auto auto 2rem;">
+        Que vous soyez jeune paysan, visiteur ou acheteur, Kaydara vous accueille
+        dans son projet de développement durable au cœur du Sénégal.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        {% if not user.is_authenticated %}
+        <a href="{% url 'users:inscription' %}" class="btn-kay-primary">
+          <i class="bi bi-person-plus-fill"></i> Créer un compte
+        </a>
+        {% endif %}
+        <a href="{% url 'core:contact' %}" class="btn-kay-outline">
+          <i class="bi bi-envelope-fill"></i> Nous contacter
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

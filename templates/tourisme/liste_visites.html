@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}Agro-Tourisme - Découvrez Kaydara{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-header-title">🌍 Agro-Tourisme Kaydara</h1>
+    <p class="page-header-sub">Découvrez la ferme, la culture Sérère et le Sine Saloum</p>
+  </div>
+</div>
+
+<section class="section-kaydara">
+  <div class="container">
+    <!-- Intro -->
+    <div class="row align-items-center g-5 mb-5">
+      <div class="col-lg-6">
+        <span class="section-badge"><i class="bi bi-camera-fill"></i>Tourisme durable</span>
+        <h2 class="section-title">Une expérience unique au Sine Saloum</h2>
+        <p style="line-height:1.8;color:#555;">
+          Situé dans une zone où le tourisme se développe à grande vitesse, à proximité de la
+          <strong>Réserve de la Biosphère de la Rôneraie de Keur Samba Dia</strong> (classée UNESCO),
+          Kaydara vous invite à découvrir l'agro-écologie, la culture Sérère et les traditions locales.
+        </p>
+        <div class="d-flex gap-3 flex-wrap mt-3">
+          <div class="badge-bio"><i class="bi bi-leaf-fill me-1"></i>Écotourisme</div>
+          <div class="badge-bio"><i class="bi bi-award-fill me-1"></i>Zone UNESCO</div>
+          <div class="badge-bio"><i class="bi bi-translate me-1"></i>Guide multilingue</div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="rounded-4 overflow-hidden" style="background:linear-gradient(135deg,var(--kay-green-pale),var(--kay-green-light));min-height:280px;display:flex;align-items:center;justify-content:center;">
+          <dotlottie-player src="https://lottie.host/b1c78a1d-9d82-46ae-9c10-3a4a73e15b9f/YMlP8tKBxN.lottie" background="transparent" speed="0.8" style="width:250px;height:250px;" loop autoplay></dotlottie-player>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visites disponibles -->
+    {% if visites %}
+    <div class="mb-5">
+      <div class="text-center mb-4">
+        <span class="section-badge"><i class="bi bi-calendar-check-fill"></i>Réservations</span>
+        <h2 class="section-title">Nos visites et activités</h2>
+      </div>
+      <div class="row g-4">
+        {% for visite in visites %}
+        <div class="col-lg-4 col-md-6">
+          <div class="card-kay">
+            {% if visite.image %}<img src="{{ visite.image.url }}" class="card-img-top" alt="{{ visite.nom }}" style="height:200px;object-fit:cover;">{% else %}<div class="card-img-no-image">🌴</div>{% endif %}
+            <div class="card-body">
+              <h5 class="card-title">{{ visite.nom }}</h5>
+              <p class="text-muted small mb-3">{{ visite.description|truncatechars:100 }}</p>
+              <div class="d-flex gap-2 mb-3 flex-wrap">
+                <span class="badge-bio"><i class="bi bi-clock me-1"></i>{{ visite.duree }}</span>
+                <span class="badge-bio"><i class="bi bi-people me-1"></i>Max {{ visite.capacite_max }} pers.</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <span class="product-price">{{ visite.prix|floatformat:0 }}</span>
+                  <span class="product-unit"> FCFA/pers.</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <a href="{% url 'tourisme:detail_visite' visite.pk %}" class="btn btn-outline-success btn-sm">Détail</a>
+                  {% if user.is_authenticated %}
+                  <a href="{% url 'tourisme:reserver_visite' visite.pk %}" class="btn-kay-green" style="font-size:0.85rem;padding:0.35rem 0.8rem;">Réserver</a>
+                  {% else %}
+                  <a href="{% url 'users:connexion' %}" class="btn-kay-green" style="font-size:0.85rem;padding:0.35rem 0.8rem;">Réserver</a>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Informations pratiques -->
+    {% if infos %}
+    <div>
+      <div class="text-center mb-4">
+        <span class="section-badge"><i class="bi bi-info-circle-fill"></i>Pratique</span>
+        <h2 class="section-title">Informations pratiques</h2>
+      </div>
+      <div class="row g-4">
+        {% for info in infos %}
+        <div class="col-md-6">
+          <div class="tracabilite-info-item">
+            <div class="tracabilite-info-icon"><i class="bi {{ info.icone }}"></i></div>
+            <div><strong>{{ info.titre }}</strong><p class="mb-0 small text-muted">{{ info.contenu }}</p></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <div class="row g-4">
+      <div class="col-md-6"><div class="tracabilite-info-item"><div class="tracabilite-info-icon"><i class="bi bi-geo-alt-fill"></i></div><div><strong>Accès</strong><p class="mb-0 small text-muted">Keur Samba Dia, Fimela — À l'embranchement routes Ndiédieng/Dioffior. Taxi-brousse depuis Fatick ou Kaolack.</p></div></div></div>
+      <div class="col-md-6"><div class="tracabilite-info-item"><div class="tracabilite-info-icon"><i class="bi bi-sun-fill"></i></div><div><strong>Meilleure période</strong><p class="mb-0 small text-muted">Novembre à avril (saison sèche). Éviter la saison des pluies (juillet-octobre).</p></div></div></div>
+      <div class="col-md-6"><div class="tracabilite-info-item"><div class="tracabilite-info-icon"><i class="bi bi-translate"></i></div><div><strong>Langues</strong><p class="mb-0 small text-muted">Français, Wolof, Sérère. Guide disponible sur demande.</p></div></div></div>
+      <div class="col-md-6"><div class="tracabilite-info-item"><div class="tracabilite-info-icon"><i class="bi bi-camera-fill"></i></div><div><strong>Photos</strong><p class="mb-0 small text-muted">Prise de vue autorisée dans les espaces collectifs. Respect de l'intimité des apprenants.</p></div></div></div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

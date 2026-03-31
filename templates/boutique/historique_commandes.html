@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Mes Commandes - Kaydara{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h1 class="page-header-title"><i class="bi bi-bag-check-fill me-2"></i>Mes Commandes</h1></div></div>
+<section class="section-kaydara">
+  <div class="container">
+    {% if commandes %}
+    <div class="form-card p-0 overflow-hidden">
+      <table class="table table-kaydara mb-0">
+        <thead><tr><th>Numéro</th><th>Date</th><th>Articles</th><th>Total</th><th>Paiement</th><th>Statut</th><th></th></tr></thead>
+        <tbody>
+          {% for cmd in commandes %}
+          <tr>
+            <td><strong class="text-kay-green">{{ cmd.numero }}</strong></td>
+            <td>{{ cmd.created_at|date:"d/m/Y" }}</td>
+            <td>{{ cmd.articles.count }} article(s)</td>
+            <td><strong>{{ cmd.montant_total|floatformat:0 }} FCFA</strong></td>
+            <td>{{ cmd.get_mode_paiement_display }}</td>
+            <td><span class="status-badge status-{{ cmd.statut }}">{{ cmd.get_statut_display }}</span></td>
+            <td><a href="{% url 'boutique:detail_commande' cmd.pk %}" class="btn btn-sm btn-outline-success"><i class="bi bi-eye-fill"></i></a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <div style="font-size:4rem;">📦</div>
+      <h5 class="mt-3 text-muted">Aucune commande pour le moment</h5>
+      <a href="{% url 'boutique:catalogue' %}" class="btn-kay-primary mt-3"><i class="bi bi-shop me-2"></i>Découvrir la boutique</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

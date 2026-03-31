@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Réserver - {{ visite.nom }}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h1 class="page-header-title"><i class="bi bi-calendar-check-fill me-2"></i>Réserver une visite</h1><p class="page-header-sub">{{ visite.nom }}</p></div></div>
+<section class="section-kaydara">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="form-card">
+          <div class="p-3 rounded-3 mb-4" style="background:var(--kay-green-pale);">
+            <h6 style="font-family:var(--font-display);" class="text-kay-dark">{{ visite.nom }}</h6>
+            <div class="d-flex gap-3 flex-wrap">
+              <span class="small text-muted"><i class="bi bi-clock me-1"></i>{{ visite.duree }}</span>
+              <span class="small text-muted"><i class="bi bi-people me-1"></i>Max {{ visite.capacite_max }} pers.</span>
+              <span class="small text-kay-green fw-700"><i class="bi bi-currency-dollar me-1"></i>{{ visite.prix|floatformat:0 }} FCFA/pers.</span>
+            </div>
+          </div>
+          <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label">Date souhaitée *</label><input type="date" name="date_visite" class="form-control" required></div>
+              <div class="col-md-6"><label class="form-label">Nombre de personnes *</label><input type="number" name="nombre_personnes" class="form-control" value="1" min="1" max="{{ visite.capacite_max }}" required></div>
+              <div class="col-12"><label class="form-label">Téléphone de contact *</label><input type="tel" name="telephone" class="form-control" placeholder="+221 XX XXX XX XX" value="{{ user.telephone }}" required></div>
+              <div class="col-12"><label class="form-label">Message (optionnel)</label><textarea name="message" class="form-control" rows="3" placeholder="Langue préférée, demandes spéciales..."></textarea></div>
+              <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center p-3 rounded-3" style="background:var(--kay-green-pale);">
+                  <span class="fw-600 text-kay-dark">Montant estimé :</span>
+                  <span style="font-family:var(--font-display);font-size:1.4rem;color:var(--kay-green);font-weight:700;" id="montant-total">{{ visite.prix|floatformat:0 }} FCFA</span>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-kay-primary"><i class="bi bi-check-circle-fill me-2"></i>Confirmer la réservation</button>
+                <a href="{% url 'tourisme:liste_visites' %}" class="btn btn-outline-secondary ms-2">Annuler</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+const prix = {{ visite.prix }};
+document.querySelector('[name="nombre_personnes"]').addEventListener('input', function() {
+  document.getElementById('montant-total').textContent = (this.value * prix).toLocaleString('fr-FR') + ' FCFA';
+});
+</script>
+{% endblock %}

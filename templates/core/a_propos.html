@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% block title %}À Propos - Ferme Kaydara{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="breadcrumb-kaydara mb-3">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'core:accueil' %}">Accueil</a></li>
+        <li class="breadcrumb-item active">À Propos</li>
+      </ol>
+    </nav>
+    <h1 class="page-header-title">Notre Histoire</h1>
+    <p class="page-header-sub">La Ferme École Agro-écologique de Kaydara depuis 2006</p>
+  </div>
+</div>
+
+<!-- HISTOIRE -->
+<section class="section-kaydara">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="section-badge"><i class="bi bi-book-fill"></i>Notre Histoire</span>
+        <h2 class="section-title">Kaydara, le savoir avant l'avoir</h2>
+        <p class="mb-3" style="line-height:1.8;color:#555;">
+          <strong>KAYDARA</strong> est le titre d'un conte initiatique de la boucle du Niger rapporté par
+          <em>Amadou Hampaté Bâ</em>, dans lequel le Savoir prime sur l'Avoir et le Pouvoir.
+          En Wolof, « <strong>Kaye Daara</strong> » signifie « <em>Viens à l'école</em>... de la vie ! »
+        </p>
+        <p style="line-height:1.8;color:#555;">
+          Créée en <strong>2006</strong> par Gora Ndiaye et l'association <em>Jardins d'Afrique</em>, la ferme est
+          située dans la commune de <strong>Fimela</strong>, dans le delta du Sine Saloum,
+          à proximité de la Rôneraie de Samba Dia — réserve de la biosphère classée
+          au patrimoine mondial de l'<strong>UNESCO</strong>.
+        </p>
+        <div class="row g-3 mt-2">
+          <div class="col-6">
+            <div class="p-3 rounded-3" style="background:var(--kay-green-pale);">
+              <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;color:var(--kay-green-dark);">4</div>
+              <div class="small fw-600 text-muted">Espaces Kaydara</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-3 rounded-3" style="background:#fff3cd;">
+              <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;color:#856404;">16</div>
+              <div class="small fw-600 text-muted">Villages couverts</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="rounded-4 overflow-hidden" style="background:linear-gradient(135deg,var(--kay-green-pale),var(--kay-green-light));min-height:350px;display:flex;align-items:center;justify-content:center;">
+          <dotlottie-player src="https://lottie.host/b1c78a1d-9d82-46ae-9c10-3a4a73e15b9f/YMlP8tKBxN.lottie" background="transparent" speed="0.6" style="width:300px;height:300px;" loop autoplay></dotlottie-player>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIFS -->
+<section class="section-kaydara section-alt">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge"><i class="bi bi-bullseye"></i>Objectifs</span>
+      <h2 class="section-title">Nos Engagements</h2>
+    </div>
+    <div class="row g-4">
+      {% for obj in "12345678"|make_list %}
+      {% if forloop.counter == 1 %}
+      <div class="col-lg-4 col-md-6"><div class="card-kay p-4"><div class="stat-icon mb-3"><i class="bi bi-tree-fill"></i></div><h6 style="font-family:var(--font-display);color:var(--kay-green-dark);">Vivre de sa terre</h6><p class="text-muted small">Permettre aux jeunes paysans de vivre dignement de leur terre en respectant l'environnement.</p></div></div>
+      {% elif forloop.counter == 2 %}
+      <div class="col-lg-4 col-md-6"><div class="card-kay p-4"><div class="stat-icon mb-3"><i class="bi bi-mortarboard-fill"></i></div><h6 style="font-family:var(--font-display);color:var(--kay-green-dark);">Former les jeunes</h6><p class="text-muted small">Former les jeunes, scolarisés ou non, restés au village pour pratiquer une agriculture économe et performante.</p></div></div>
+      {% elif forloop.counter == 3 %}
+      <div class="col-lg-4 col-md-6"><div class="card-kay p-4"><div class="stat-icon mb-3"><i class="bi bi-person-check-fill"></i></div><h6 style="font-family:var(--font-display);color:var(--kay-green-dark);">Citoyenneté & Entrepreneuriat</h6><p class="text-muted small">Former à la citoyenneté et à l'entrepreneuriat rural pour un développement autonome.</p></div></div>
+      {% elif forloop.counter == 4 %}
+      <div class="col-lg-4 col-md-6"><div class="card-kay p-4"><div class="stat-icon mb-3"><i class="bi bi-house-heart-fill"></i></div><h6 style="font-family:var(--font-display);color:var(--kay-green-dark);">Lutter contre l'exode</h6><p class="text-muted small">Lutter contre l'exode rural et le bradage des terres en donnant aux jeunes une raison de rester.</p></div></div>
+      {% elif forloop.counter == 5 %}
+      <div class="col-lg-4 col-md-6"><div class="card-kay p-4"><div class="stat-icon mb-3"><i class="bi bi-leaf-fill"></i></div><h6 style="font-family:var(--font-display);color:var(--kay-green-dark);">Reboisement & Bio</h6><p class="text-muted small">Promouvoir le reboisement en cocotiers, les pratiques biologiques et les énergies renouvelables.</p></div></div>
+      {% elif forloop.counter == 6 %}
+      <div class="col-lg-4 col-md-6"><div class="card-kay p-4"><div class="stat-icon mb-3"><i class="bi bi-shield-fill-check"></i></div><h6 style="font-family:var(--font-display);color:var(--kay-green-dark);">Protéger l'environnement</h6><p class="text-muted small">Développer des actions contre l'érosion du littoral, la salinisation et la désertification.</p></div></div>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ÉQUIPE -->
+{% if equipe %}
+<section class="section-kaydara">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge"><i class="bi bi-people-fill"></i>Équipe</span>
+      <h2 class="section-title">L'équipe de Kaydara</h2>
+      <p class="section-sub mx-auto">
+        La ferme fonctionne grâce à une équipe engagée de directeurs, formateurs et gestionnaires.
+      </p>
+    </div>
+    <div class="row g-4">
+      {% for membre in equipe %}
+      <div class="col-lg-3 col-md-4 col-sm-6">
+        <div class="team-card">
+          {% if membre.photo %}
+          <img src="{{ membre.photo.url }}" class="team-photo" alt="{{ membre.nom }}">
+          {% else %}
+          <div class="team-photo-placeholder">{{ membre.nom|first|upper }}</div>
+          {% endif %}
+          <div class="team-name">{{ membre.nom }}</div>
+          <div class="team-poste text-muted mt-1">{{ membre.poste }}</div>
+          {% if membre.bio %}<p class="small text-muted mt-2">{{ membre.bio|truncatechars:80 }}</p>{% endif %}
+          {% if membre.email %}<a href="mailto:{{ membre.email }}" class="small text-kay-green"><i class="bi bi-envelope me-1"></i>{{ membre.email }}</a>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- PARTENAIRES -->
+{% if partenaires %}
+<section class="section-kaydara section-alt">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge"><i class="bi bi-handshake-fill"></i>Partenaires</span>
+      <h2 class="section-title">Nos Partenaires</h2>
+    </div>
+    <div class="row justify-content-center g-4 align-items-center">
+      {% for p in partenaires %}
+      <div class="col-lg-2 col-md-3 col-4 text-center">
+        {% if p.logo %}
+        <img src="{{ p.logo.url }}" style="max-height:60px;max-width:120px;object-fit:contain;filter:grayscale(40%);opacity:0.8;transition:all 0.2s;" alt="{{ p.nom }}" title="{{ p.nom }}"
+          onmouseover="this.style.filter='grayscale(0%)';this.style.opacity='1';"
+          onmouseout="this.style.filter='grayscale(40%)';this.style.opacity='0.8';">
+        {% else %}
+        <div class="p-3 rounded-3" style="background:white;box-shadow:var(--kay-shadow);">
+          <div class="fw-700 small text-muted">{{ p.nom }}</div>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

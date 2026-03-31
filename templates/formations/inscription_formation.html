@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}S'inscrire - {{ formation.nom }}{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h1 class="page-header-title">Inscription à la formation</h1><p class="page-header-sub">{{ formation.nom }}</p></div></div>
+<section class="section-kaydara">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="form-card">
+          <div class="p-3 rounded-3 mb-4" style="background:var(--kay-green-pale);">
+            <h6 style="font-family:var(--font-display);color:var(--kay-green-dark);">{{ formation.nom }}</h6>
+            <div class="d-flex gap-3 flex-wrap">
+              <span class="small text-muted"><i class="bi bi-clock me-1"></i>{{ formation.duree }}</span>
+              <span class="small text-muted"><i class="bi bi-people me-1"></i>{{ formation.places_restantes }} place(s)</span>
+              {% if formation.cout == 0 %}<span class="badge-bio"><i class="bi bi-gift me-1"></i>Gratuit</span>{% else %}<span class="small text-muted"><i class="bi bi-currency-dollar me-1"></i>{{ formation.cout|floatformat:0 }} FCFA</span>{% endif %}
+            </div>
+          </div>
+          <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Niveau scolaire *</label>
+                <select name="niveau_scolaire" class="form-select" required>
+                  <option value="aucun">Sans niveau scolaire</option>
+                  <option value="primaire">Primaire</option>
+                  <option value="college">Collège</option>
+                  <option value="lycee">Lycée</option>
+                  <option value="superieur">Supérieur</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Village / Commune d'origine *</label>
+                <input type="text" name="village" class="form-control" placeholder="Votre village" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Superficie de terre disponible (ha)</label>
+                <input type="number" name="superficie_terre" class="form-control" placeholder="Ex: 1.5" step="0.01" min="0">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Expérience agricole</label>
+                <textarea name="experience_agricole" class="form-control" rows="3" placeholder="Décrivez votre expérience agricole (ou écrivez Aucune)..."></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Lettre de motivation *</label>
+                <textarea name="motivation" class="form-control" rows="5" placeholder="Pourquoi souhaitez-vous rejoindre cette formation ? Quel est votre projet agricole ?" required></textarea>
+              </div>
+              <div class="col-12">
+                <div class="form-check p-3 rounded-3" style="background:var(--kay-green-pale);">
+                  <input type="checkbox" name="engagement_famille" id="engagement" class="form-check-input">
+                  <label class="form-check-label fw-600 text-kay-dark" for="engagement">
+                    Ma famille s'engage à me donner au moins <strong>1 hectare de terre cultivable</strong>, légalisé par le Maire et le Sous-préfet.
+                  </label>
+                </div>
+              </div>
+              <div class="col-12 d-flex gap-3 mt-2">
+                <button type="submit" class="btn-kay-primary"><i class="bi bi-send-fill me-2"></i>Envoyer ma candidature</button>
+                <a href="{% url 'formations:detail_formation' formation.pk %}" class="btn btn-outline-secondary">Annuler</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

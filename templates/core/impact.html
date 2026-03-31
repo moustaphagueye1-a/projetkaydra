@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Notre Impact - Ferme Kaydara{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-header-title">Notre Impact</h1>
+    <p class="page-header-sub">19 ans d'engagement pour les jeunes et leur territoire</p>
+  </div>
+</div>
+<section class="section-kaydara">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <div class="col-lg-3 col-md-6"><div class="stat-card"><div class="stat-icon"><i class="bi bi-people-fill"></i></div><div class="stat-value">200+</div><div class="stat-label">Jeunes formés depuis 2006</div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="stat-card"><div class="stat-icon"><i class="bi bi-geo-alt-fill"></i></div><div class="stat-value">16</div><div class="stat-label">Villages couverts</div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="stat-card"><div class="stat-icon"><i class="bi bi-calendar3"></i></div><div class="stat-value">19</div><div class="stat-label">Années d'expérience</div></div></div>
+      <div class="col-lg-3 col-md-6"><div class="stat-card"><div class="stat-icon"><i class="bi bi-trophy-fill"></i></div><div class="stat-value">100%</div><div class="stat-label">Certifiés à la fin de formation</div></div></div>
+      {% for stat in statistiques %}
+      <div class="col-lg-3 col-md-6"><div class="stat-card"><div class="stat-icon"><i class="bi {{ stat.icone }}"></i></div><div class="stat-value">{{ stat.valeur }}</div><div class="stat-label">{{ stat.libelle }}</div></div></div>
+      {% endfor %}
+    </div>
+    {% if temoignages %}
+    <div class="text-center mb-4">
+      <span class="section-badge"><i class="bi bi-chat-quote-fill"></i>Témoignages</span>
+      <h2 class="section-title">La parole des apprenants</h2>
+    </div>
+    <div class="row g-4">
+      {% for t in temoignages %}
+      <div class="col-lg-6"><div class="temoignage-card"><p class="temoignage-text mb-3">{{ t.texte }}</p><div class="d-flex align-items-center gap-2"><div style="width:40px;height:40px;border-radius:50%;background:var(--kay-green-pale);display:flex;align-items:center;justify-content:center;color:var(--kay-green);font-weight:700;">{{ t.nom|first|upper }}</div><div><div class="temoignage-auteur">{{ t.nom }}</div><div class="temoignage-village">{{ t.village }}{% if t.annee %} · {{ t.annee }}{% endif %}</div></div></div></div></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

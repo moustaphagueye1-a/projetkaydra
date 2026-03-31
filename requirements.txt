@@ -1,0 +1,24 @@
+# Framework Django
+Django==4.2.16
+
+# Base de données PostgreSQL
+psycopg2-binary==2.9.9
+
+# Serveur WSGI de production
+gunicorn==21.2.0
+
+# Traitement des images (produits, photos profil)
+Pillow==10.4.0
+
+# Génération de QR Codes
+qrcode[pil]==7.4.2
+
+# Gestion des variables d'environnement
+python-decouple==3.8
+
+# Fichiers statiques en production
+whitenoise==6.7.0
+
+# Formulaires Bootstrap 5
+django-crispy-forms==2.1
+crispy-bootstrap5==0.7

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}{{ visite.nom }} - Tourisme Kaydara{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><nav aria-label="breadcrumb" class="breadcrumb-kaydara mb-2"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{% url 'tourisme:liste_visites' %}">Tourisme</a></li><li class="breadcrumb-item active">{{ visite.nom }}</li></ol></nav><h1 class="page-header-title">{{ visite.nom }}</h1></div></div>
+<section class="section-kaydara">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-8">
+        {% if visite.image %}<img src="{{ visite.image.url }}" class="rounded-4 w-100 mb-4" style="max-height:400px;object-fit:cover;">{% endif %}
+        <div class="form-card mb-4"><h5 style="font-family:var(--font-display);" class="text-kay-dark">Description</h5><p style="line-height:1.8;">{{ visite.description }}</p></div>
+        {% if visite.programme %}<div class="form-card mb-4"><h5 style="font-family:var(--font-display);" class="text-kay-dark">Programme</h5><p style="line-height:1.8;white-space:pre-line;">{{ visite.programme }}</p></div>{% endif %}
+        {% if visite.inclus %}<div class="form-card"><h5 style="font-family:var(--font-display);" class="text-kay-dark">Ce qui est inclus</h5><p style="line-height:1.8;white-space:pre-line;">{{ visite.inclus }}</p></div>{% endif %}
+      </div>
+      <div class="col-lg-4">
+        <div class="cart-total-card mb-4">
+          <h6 class="text-white mb-4">Informations & Tarifs</h6>
+          <div class="mb-3"><span class="text-white-50 small">Durée</span><br><span class="text-white fw-600">{{ visite.duree }}</span></div>
+          <div class="mb-3"><span class="text-white-50 small">Capacité max</span><br><span class="text-white fw-600">{{ visite.capacite_max }} personnes</span></div>
+          <div class="mb-4"><span class="text-white-50 small">Tarif par personne</span><br><span class="cart-total-value">{{ visite.prix|floatformat:0 }}</span><span class="text-white-50"> FCFA</span></div>
+          {% if visite.prix_groupe %}<div class="mb-4"><span class="text-white-50 small">Tarif groupe</span><br><span class="text-white fw-600">{{ visite.prix_groupe|floatformat:0 }} FCFA</span></div>{% endif %}
+          {% if user.is_authenticated %}
+          <a href="{% url 'tourisme:reserver_visite' visite.pk %}" class="btn-kay-primary w-100 justify-content-center py-3"><i class="bi bi-calendar-check-fill me-2"></i>Réserver cette visite</a>
+          {% else %}
+          <a href="{% url 'users:connexion' %}?next={% url 'tourisme:reserver_visite' visite.pk %}" class="btn-kay-primary w-100 justify-content-center py-3"><i class="bi bi-lock-fill me-2"></i>Se connecter pour réserver</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Mes Réservations - Kaydara{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h1 class="page-header-title"><i class="bi bi-calendar-check-fill me-2"></i>Mes Réservations</h1></div></div>
+<section class="section-kaydara">
+  <div class="container">
+    {% if reservations %}
+    <div class="form-card p-0 overflow-hidden">
+      <table class="table table-kaydara mb-0">
+        <thead><tr><th>Visite</th><th>Date</th><th>Personnes</th><th>Montant</th><th>Statut</th></tr></thead>
+        <tbody>
+          {% for r in reservations %}
+          <tr>
+            <td><strong>{{ r.visite.nom }}</strong></td>
+            <td>{{ r.date_visite|date:"d/m/Y" }}</td>
+            <td>{{ r.nombre_personnes }}</td>
+            <td><strong>{{ r.montant_total|floatformat:0 }} FCFA</strong></td>
+            <td><span class="status-badge status-{{ r.statut }}">{{ r.get_statut_display }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+      <div style="font-size:4rem;">🌴</div>
+      <h5 class="mt-3 text-muted">Aucune réservation pour le moment</h5>
+      <a href="{% url 'tourisme:liste_visites' %}" class="btn-kay-primary mt-3"><i class="bi bi-camera me-2"></i>Découvrir nos visites</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

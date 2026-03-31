@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Commande {{ commande.numero }} - Kaydara{% endblock %}
+{% block content %}
+<div class="page-header"><div class="container"><h1 class="page-header-title">Commande {{ commande.numero }}</h1><p class="page-header-sub">{{ commande.created_at|date:"d F Y à H:i" }}</p></div></div>
+<section class="section-kaydara">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="form-card">
+          <h5 style="font-family:var(--font-display);" class="mb-4">Articles commandés</h5>
+          <table class="table cart-table">
+            <thead><tr><th>Produit</th><th>Prix unit.</th><th>Qté</th><th>Sous-total</th></tr></thead>
+            <tbody>
+              {% for a in commande.articles.all %}
+              <tr>
+                <td><strong>{{ a.nom_produit }}</strong></td>
+                <td>{{ a.prix_unitaire|floatformat:0 }} FCFA</td>
+                <td>{{ a.quantite }}</td>
+                <td><strong class="text-kay-green">{{ a.sous_total|floatformat:0 }} FCFA</strong></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+            <tfoot>
+              <tr><td colspan="3" class="text-end fw-700">TOTAL</td><td><strong class="text-kay-green" style="font-size:1.2rem;">{{ commande.montant_total|floatformat:0 }} FCFA</strong></td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="cart-total-card">
+          <h6 class="text-white mb-3">Détails de la commande</h6>
+          <div class="mb-2"><span class="text-white-50 small">Statut</span><br><span class="status-badge status-{{ commande.statut }}">{{ commande.get_statut_display }}</span></div>
+          <div class="mb-2 mt-3"><span class="text-white-50 small">Mode de paiement</span><br><span class="text-white fw-600">{{ commande.get_mode_paiement_display }}</span></div>
+          <div class="mb-2 mt-3"><span class="text-white-50 small">Adresse de livraison</span><br><span class="text-white" style="font-size:0.9rem;">{{ commande.adresse_livraison }}</span></div>
+          <div class="mb-2 mt-3"><span class="text-white-50 small">Téléphone</span><br><span class="text-white">{{ commande.telephone }}</span></div>
+          {% if commande.notes %}<div class="mt-3"><span class="text-white-50 small">Notes</span><br><span class="text-white-75 small">{{ commande.notes }}</span></div>{% endif %}
+        </div>
+        <div class="mt-3">
+          <a href="{% url 'boutique:historique_commandes' %}" class="btn-kay-green w-100 justify-content-center"><i class="bi bi-arrow-left me-2"></i>Retour aux commandes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

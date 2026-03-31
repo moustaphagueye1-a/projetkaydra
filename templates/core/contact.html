@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Contact - Ferme Kaydara{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-header-title">Contactez-nous</h1>
+    <p class="page-header-sub">Nous sommes à votre écoute</p>
+  </div>
+</div>
+<section class="section-kaydara">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <span class="section-badge"><i class="bi bi-geo-alt-fill"></i>Coordonnées</span>
+        <h2 class="section-title">Où nous trouver</h2>
+        <div class="mt-4">
+          <div class="tracabilite-info-item mb-3"><div class="tracabilite-info-icon"><i class="bi bi-geo-alt-fill"></i></div><div><strong>Adresse</strong><p class="mb-0 small text-muted">Keur Samba Dia, Fimela, Fatick — Sénégal<br>À l'embranchement des routes de Ndiédieng et Dioffior</p></div></div>
+          <div class="tracabilite-info-item mb-3"><div class="tracabilite-info-icon"><i class="bi bi-telephone-fill"></i></div><div><strong>Téléphone</strong><p class="mb-0 small text-muted">+221 33 XXX XX XX</p></div></div>
+          <div class="tracabilite-info-item mb-3"><div class="tracabilite-info-icon"><i class="bi bi-envelope-fill"></i></div><div><strong>Email</strong><p class="mb-0 small text-muted">contact@kaydara.sn</p></div></div>
+          <div class="tracabilite-info-item"><div class="tracabilite-info-icon"><i class="bi bi-clock-fill"></i></div><div><strong>Horaires</strong><p class="mb-0 small text-muted">Lundi – Samedi : 8h00 – 18h00<br>Dimanche : sur rendez-vous</p></div></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="form-card">
+          <h4 style="font-family:var(--font-display);color:var(--kay-green-dark);" class="mb-4">Envoyez-nous un message</h4>
+          <form>
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label">Prénom *</label><input type="text" class="form-control" placeholder="Votre prénom" required></div>
+              <div class="col-md-6"><label class="form-label">Nom *</label><input type="text" class="form-control" placeholder="Votre nom" required></div>
+              <div class="col-md-6"><label class="form-label">Email *</label><input type="email" class="form-control" placeholder="votre@email.com" required></div>
+              <div class="col-md-6"><label class="form-label">Téléphone</label><input type="tel" class="form-control" placeholder="+221 XX XXX XX XX"></div>
+              <div class="col-12"><label class="form-label">Sujet *</label><select class="form-select"><option>Formations & Stages</option><option>Boutique & Produits</option><option>Visite touristique</option><option>Partenariat</option><option>Autre</option></select></div>
+              <div class="col-12"><label class="form-label">Message *</label><textarea class="form-control" rows="5" placeholder="Décrivez votre demande..." required></textarea></div>
+              <div class="col-12"><button type="submit" class="btn-kay-primary"><i class="bi bi-send-fill me-2"></i>Envoyer le message</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

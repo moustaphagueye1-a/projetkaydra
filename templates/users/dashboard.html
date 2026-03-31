@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Kaydara{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1 class="page-header-title">
+      {% if user.photo %}
+        <img src="{{ user.photo.url }}" style="width:50px;height:50px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.4);margin-right:12px;">
+      {% endif %}
+      Bonjour, {{ user.first_name|default:user.username }} 👋
+    </h1>
+    <p class="page-header-sub">
+      <span class="badge" style="background:rgba(255,255,255,0.2);">{{ user.get_role_display }}</span>
+      <span class="ms-2 opacity-75">· Membre depuis {{ user.date_joined|date:"M Y" }}</span>
+    </p>
+  </div>
+</div>
+
+<section class="section-kaydara">
+  <div class="container">
+    <!-- Stats rapides -->
+    <div class="row g-4 mb-5">
+      <div class="col-lg-3 col-md-6">
+        <a href="{% url 'boutique:historique_commandes' %}" style="text-decoration:none;">
+          <div class="dashboard-stat">
+            <div class="dashboard-stat-icon" style="background:#d1e7dd;">🛒</div>
+            <div>
+              <div class="dashboard-stat-value">{{ commandes.count }}</div>
+              <div class="dashboard-stat-label">Commandes</div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <a href="{% url 'formations:mes_inscriptions' %}" style="text-decoration:none;">
+          <div class="dashboard-stat">
+            <div class="dashboard-stat-icon" style="background:#fff3cd;">🎓</div>
+            <div>
+              <div class="dashboard-stat-value">{{ inscriptions.count }}</div>
+              <div class="dashboard-stat-label">Formations</div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <a href="{% url 'tourisme:mes_reservations' %}" style="text-decoration:none;">
+          <div class="dashboard-stat">
+            <div class="dashboard-stat-icon" style="background:#e0f2fe;">🌍</div>
+            <div>
+              <div class="dashboard-stat-value">{{ reservations.count }}</div>
+              <div class="dashboard-stat-label">Réservations</div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <a href="{% url 'users:profil' %}" style="text-decoration:none;">
+          <div class="dashboard-stat">
+            <div class="dashboard-stat-icon" style="background:var(--kay-green-pale);">👤</div>
+            <div>
+              <div class="dashboard-stat-value" style="font-size:1rem;">Profil</div>
+              <div class="dashboard-stat-label">Modifier mes infos</div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Dernières commandes -->
+      <div class="col-lg-6">
+        <div class="form-card">
+          <div class="d-flex justify-content-between mb-3">
+            <h6 style="font-family:var(--font-display);" class="text-kay-dark">🛒 Dernières commandes</h6>
+            <a href="{% url 'boutique:historique_commandes' %}" class="small text-kay-green">Voir tout →</a>
+          </div>
+          {% if commandes %}
+          <div class="table-responsive">
+            <table class="table table-sm mb-0">
+              <thead><tr><th class="text-muted small">N°</th><th class="text-muted small">Date</th><th class="text-muted small">Total</th><th class="text-muted small">Statut</th></tr></thead>
+              <tbody>
+                {% for cmd in commandes %}
+                <tr>
+                  <td><a href="{% url 'boutique:detail_commande' cmd.pk %}" class="text-kay-green fw-600 small">{{ cmd.numero }}</a></td>
+                  <td class="small text-muted">{{ cmd.created_at|date:"d/m/Y" }}</td>
+                  <td class="small fw-600">{{ cmd.montant_total|floatformat:0 }} F</td>
+                  <td><span class="status-badge status-{{ cmd.statut }}" style="font-size:0.7rem;">{{ cmd.get_statut_display }}</span></td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <p class="text-muted small text-center py-3">Aucune commande. <a href="{% url 'boutique:catalogue' %}">Découvrir la boutique</a></p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Formations & réservations -->
+      <div class="col-lg-6">
+        <div class="form-card mb-4">
+          <div class="d-flex justify-content-between mb-3">
+            <h6 style="font-family:var(--font-display);" class="text-kay-dark">🎓 Mes formations</h6>
+            <a href="{% url 'formations:mes_inscriptions' %}" class="small text-kay-green">Voir tout →</a>
+          </div>
+          {% if inscriptions %}
+          {% for insc in inscriptions %}
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+            <div><div class="fw-600 small">{{ insc.formation.nom }}</div><div class="text-muted" style="font-size:0.75rem;">{{ insc.date_inscription|date:"d/m/Y" }}</div></div>
+            <span class="status-badge status-{{ insc.statut }}" style="font-size:0.7rem;">{{ insc.get_statut_display }}</span>
+          </div>
+          {% endfor %}
+          {% else %}
+          <p class="text-muted small text-center py-3">Aucune inscription. <a href="{% url 'formations:liste_formations' %}">Voir les formations</a></p>
+          {% endif %}
+        </div>
+
+        <div class="form-card">
+          <div class="d-flex justify-content-between mb-3">
+            <h6 style="font-family:var(--font-display);" class="text-kay-dark">🌍 Mes visites</h6>
+            <a href="{% url 'tourisme:mes_reservations' %}" class="small text-kay-green">Voir tout →</a>
+          </div>
+          {% if reservations %}
+          {% for r in reservations %}
+          <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+            <div><div class="fw-600 small">{{ r.visite.nom }}</div><div class="text-muted" style="font-size:0.75rem;">{{ r.date_visite|date:"d/m/Y" }} · {{ r.nombre_personnes }} pers.</div></div>
+            <span class="status-badge status-{{ r.statut }}" style="font-size:0.7rem;">{{ r.get_statut_display }}</span>
+          </div>
+          {% endfor %}
+          {% else %}
+          <p class="text-muted small text-center py-3">Aucune réservation. <a href="{% url 'tourisme:liste_visites' %}">Découvrir les visites</a></p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if user.is_staff %}
+    <div class="mt-4">
+      <div class="p-4 rounded-4" style="background:linear-gradient(135deg,var(--kay-green-dark),var(--kay-green));color:white;">
+        <h5 class="text-white mb-3"><i class="bi bi-shield-fill-check me-2"></i>Accès Administrateur</h5>
+        <p class="text-white-50 mb-3">Gérez les produits, formations, commandes et utilisateurs depuis l'interface d'administration.</p>
+        <a href="/admin/" class="btn-kay-primary"><i class="bi bi-speedometer2 me-2"></i>Ouvrir l'admin Django</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

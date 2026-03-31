@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Inscription - Kaydara{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <div class="container">
+    <div class="auth-card mx-auto">
+      <div class="auth-header">
+        <div class="auth-header-icon">🌿</div>
+        <div class="auth-header-title">Rejoindre Kaydara</div>
+        <p class="mb-0 opacity-75">Créez votre compte pour accéder à tous nos services</p>
+      </div>
+      <div class="auth-body">
+        <form method="post">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-6">
+              <label class="form-label">Prénom *</label>
+              <input type="text" name="first_name" class="form-control" placeholder="Prénom" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Nom *</label>
+              <input type="text" name="last_name" class="form-control" placeholder="Nom" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Nom d'utilisateur *</label>
+              <input type="text" name="username" class="form-control" placeholder="nom_utilisateur" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Email *</label>
+              <input type="email" name="email" class="form-control" placeholder="votre@email.com" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Téléphone</label>
+              <input type="tel" name="telephone" class="form-control" placeholder="+221 XX XXX XX XX">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Mot de passe *</label>
+              <input type="password" name="password1" class="form-control" placeholder="••••••••" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Confirmer le mot de passe *</label>
+              <input type="password" name="password2" class="form-control" placeholder="••••••••" required>
+            </div>
+            <div class="col-12">
+              {% if form.errors %}
+              <div class="alert alert-danger p-2">
+                {% for field in form %}{% for error in field.errors %}<div class="small">{{ error }}</div>{% endfor %}{% endfor %}
+                {% for error in form.non_field_errors %}<div class="small">{{ error }}</div>{% endfor %}
+              </div>
+              {% endif %}
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn-kay-primary w-100 justify-content-center py-3">
+                <i class="bi bi-person-plus-fill me-2"></i>Créer mon compte
+              </button>
+            </div>
+          </div>
+        </form>
+        <div class="text-center mt-4">
+          <span class="text-muted">Déjà un compte ? </span>
+          <a href="{% url 'users:connexion' %}" class="fw-700 text-kay-green">Se connecter</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
